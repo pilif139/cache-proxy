@@ -7,17 +7,25 @@ group = "com.pilif139"
 version = "1.0.0-SNAPSHOT"
 
 application {
-    mainClass = "io.ktor.server.netty.EngineMain"
+    mainClass = "com.pilif139.mainKt.main"
 }
 
 kotlin {
     jvmToolchain(21)
 }
+
 dependencies {
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.ktor)
+    implementation(libs.koin.logger.slf4j)
     implementation(ktorLibs.server.config.yaml)
     implementation(ktorLibs.server.core)
     implementation(ktorLibs.server.netty)
+    implementation(ktorLibs.server.statusPages)
+    implementation(ktorLibs.server.callLogging)
     implementation(libs.logback.classic)
+    implementation("org.redisson:redisson:4.6.0")
+    implementation("io.github.cdimascio:dotenv-kotlin:6.4.1")
 
     testImplementation(kotlin("test"))
     testImplementation(ktorLibs.server.testHost)
