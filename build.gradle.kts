@@ -7,7 +7,7 @@ group = "com.pilif139"
 version = "1.0.0-SNAPSHOT"
 
 application {
-    mainClass = "com.pilif139.mainKt.main"
+    mainClass = "com.pilif139.ApplicationKt"
 }
 
 kotlin {

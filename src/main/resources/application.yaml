@@ -7,9 +7,10 @@ ktor:
       - resources
   application:
     modules:
-      - com.pilif139.proxy.CallLoggingKt.configureCallLogging
-      - com.pilif139.proxy.StatusPagesKt.configureStatusPages
-      - com.pilif139.proxy.ProxyHandlerKt.configureProxy
+      - com.pilif139.plugins.KoinKt.configureKoin
+      - com.pilif139.plugins.MonitoringKt.configureMonitoring
+      - com.pilif139.plugins.StatusPagesKt.configureStatusPages
+      - com.pilif139.plugins.RoutingKt.configureRouting
 
 redis:
   password: ${REDIS_PASSWORD}

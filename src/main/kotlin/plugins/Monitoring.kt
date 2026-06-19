@@ -1,9 +1,9 @@
-package com.pilif139.proxy
+package com.pilif139.plugins
 
 import io.ktor.server.application.Application
 import io.ktor.server.application.install
 import io.ktor.server.plugins.calllogging.CallLogging
 
-fun Application.configureCallLogging(){
+fun Application.configureMonitoring(){
     install(CallLogging)
 }
