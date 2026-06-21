@@ -46,10 +46,6 @@ data class CliArgs(
                         }
                     }
 
-                    argument.startsWith("--") -> {
-                        throw IllegalArgumentException("Unknown argument: $argument")
-                    }
-
                     else -> throw IllegalArgumentException("Unknown argument: $argument")
                 }
             }

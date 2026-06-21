@@ -5,10 +5,13 @@ import io.ktor.server.request.queryString
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.get
+import org.koin.ktor.ext.inject
 
 fun Route.proxyHandler(){
+    val proxyService: ProxyService by inject()
+
     get("{...}") {
-        val urlPath = "${call.request.path()}?${call.request.queryString()}"
-        call.respondText { "Hello from proxy. Requested url $urlPath" }
+        val result = proxyService.handle(call.request)
+
     }
 }

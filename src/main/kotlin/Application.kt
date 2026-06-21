@@ -1,6 +1,12 @@
 package com.pilif139
 
 import com.pilif139.features.cli.CliArgs
+import com.pilif139.plugins.configureKoin
+import com.pilif139.plugins.configureMonitoring
+import com.pilif139.plugins.configureRouting
+import com.pilif139.plugins.configureStatusPages
+import io.ktor.server.engine.embeddedServer
+import io.ktor.server.netty.Netty
 import io.github.cdimascio.dotenv.dotenv
 
 fun main(args: Array<String>) {
@@ -10,8 +16,10 @@ fun main(args: Array<String>) {
 
     val cliArgs = CliArgs.parse(args)
 
-    System.setProperty("CACHE_PROXY_URL", cliArgs.url)
-    System.setProperty("CACHE_PROXY_STRATEGY", cliArgs.cachingStrategy)
-
-    io.ktor.server.netty.EngineMain.main(arrayOf("-port=${cliArgs.port}"))
+    embeddedServer(Netty, port = cliArgs.port){
+        configureKoin(cliArgs)
+        configureMonitoring()
+        configureStatusPages()
+        configureRouting()
+    }.start(wait = true)
 }

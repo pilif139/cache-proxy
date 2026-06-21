@@ -24,8 +24,10 @@ dependencies {
     implementation(ktorLibs.server.statusPages)
     implementation(ktorLibs.server.callLogging)
     implementation(libs.logback.classic)
-    implementation("org.redisson:redisson:4.6.0")
-    implementation("io.github.cdimascio:dotenv-kotlin:6.4.1")
+    implementation(libs.redisson)
+    implementation(libs.dotenv.kotlin)
+    implementation(ktorLibs.client.core)
+    implementation(ktorLibs.client.cio)
 
     testImplementation(kotlin("test"))
     testImplementation(ktorLibs.server.testHost)
