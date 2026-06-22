@@ -1,6 +1,11 @@
 ktor:
+  development: ${PRODUCTION}:true
   deployment:
     port: 8080
-  application:
-    modules:
-      - com.pilif139.RoutingKt.configureRouting
+    watch:
+      - classes
+      - resources
+
+redis:
+  password: ${REDIS_PASSWORD}
+  url: ${REDIS_URL}
