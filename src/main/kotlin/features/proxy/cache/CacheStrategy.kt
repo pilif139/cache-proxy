@@ -1,5 +1,7 @@
 package com.pilif139.features.proxy.cache
 
+import io.ktor.client.statement.HttpResponse
+
 interface CacheStrategy {
-    fun get(key: String, fetcher: suspend () -> String, ttlSeconds: Long?): String
+    suspend fun get(key: String, fetcher: suspend () -> HttpResponse, ttlSeconds: Long): CachedResponse
 }

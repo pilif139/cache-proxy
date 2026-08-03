@@ -1,14 +1,19 @@
 package com.pilif139.features.cli
 
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
+
 class InvalidPortArgumentException(port: String) : IllegalArgumentException("Invalid port number: $port")
 class InvalidUrlArgumentException(url: String, message: String?) :
     IllegalArgumentException("Invalid URL: $url${message?.let { " - $it" } ?: ""}")
 class InvalidCachingStrategyArgumentException(strategy: String) : IllegalArgumentException("Invalid caching strategy: $strategy")
+class InvalidTtlArgumentException(ttl: String) : IllegalArgumentException("Invalid TTL: $ttl")
 
 data class CliArgs(
     val port: Int = 8080,
     val url: String,
-    val cachingStrategy: String
+    val cachingStrategy: String,
+    val ttlSeconds: Duration
 ) {
 
     companion object {
@@ -16,6 +21,7 @@ data class CliArgs(
             var port = 8080
             var url: String? = null
             var cachingStrategy: String? = null
+            var ttlSeconds: Duration = 60.seconds
 
             for (argument in args) {
                 when {
@@ -46,6 +52,14 @@ data class CliArgs(
                         }
                     }
 
+                    argument.startsWith("--ttl=") -> {
+                        val ttlArgument = argument.substringAfter("--ttl=")
+                        ttlSeconds = ttlArgument.toLongOrNull()?.seconds ?: throw InvalidTtlArgumentException(ttlArgument)
+                        if (ttlSeconds <= 0.seconds) {
+                            throw InvalidTtlArgumentException(ttlArgument)
+                        }
+                    }
+
                     else -> throw IllegalArgumentException("Unknown argument: $argument")
                 }
             }
@@ -57,7 +71,8 @@ data class CliArgs(
             return CliArgs(
                 port = port,
                 url = url,
-                cachingStrategy = cachingStrategy
+                cachingStrategy = cachingStrategy,
+                ttlSeconds = ttlSeconds
             )
         }
     }

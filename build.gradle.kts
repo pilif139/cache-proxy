@@ -16,6 +16,7 @@ kotlin {
 
 dependencies {
     implementation(platform(libs.koin.bom))
+    implementation(platform(libs.netty.bom))
     implementation(libs.koin.ktor)
     implementation(libs.koin.logger.slf4j)
     implementation(ktorLibs.server.config.yaml)
@@ -28,6 +29,8 @@ dependencies {
     implementation(libs.dotenv.kotlin)
     implementation(ktorLibs.client.core)
     implementation(ktorLibs.client.cio)
+    implementation(ktorLibs.serialization.kotlinx.json)
+    implementation("io.netty:netty-resolver-dns-native-macos:osx-aarch64")
 
     testImplementation(kotlin("test"))
     testImplementation(ktorLibs.server.testHost)

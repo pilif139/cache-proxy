@@ -36,9 +36,23 @@ class CliArgsTest {
     }
 
     @Test
-    fun `formats invalid url message with details`() {
+    fun `throws exception for invalid url`() {
         assertFailsWith<InvalidUrlArgumentException> {
             CliArgs.parse(arrayOf("--url=ftp://example.com", "--strategy=lru"))
+        }
+    }
+
+    @Test
+    fun `throws exception when ttl argument is a string`() {
+        assertFailsWith<InvalidTtlArgumentException> {
+            CliArgs.parse(arrayOf("--ttl=invalid", "--strategy=lru"))
+        }
+    }
+
+    @Test
+    fun `throws exception when ttl argument is negative`() {
+        assertFailsWith<InvalidTtlArgumentException> {
+            CliArgs.parse(arrayOf("--ttl=-20", "--strategy=lru"))
         }
     }
 }
