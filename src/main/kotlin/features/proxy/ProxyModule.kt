@@ -9,21 +9,15 @@ import io.ktor.client.plugins.*
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 import org.koin.dsl.onClose
-
-data class ProxyConfig(
-    val targetUrl: String,
-    val strategy: CacheStrategy,
-    val ttlSeconds: Long = 60 * 60
-)
+import kotlin.time.DurationUnit
 
 val proxyModule = module {
     single<CacheStrategy> {
         when(get<CliArgs>().cachingStrategy){
-            "cache-aside" -> CacheAside(get())
+            "cache-aside" -> CacheAside(get(), get<CliArgs>().ttlSeconds)
             else -> CacheAside(get()) // TODO: Some default option goes here, also replace the cachingStrategy from string to some enum
         }
     }
-    single { ProxyConfig(get<CliArgs>().url, get(), get()) }
     singleOf(::ProxyService)
     single {
         HttpClient(CIO) {

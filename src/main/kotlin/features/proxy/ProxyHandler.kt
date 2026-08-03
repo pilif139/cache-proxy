@@ -20,7 +20,7 @@ fun Route.proxyHandler(){
         }
         
         call.response.status(HttpStatusCode.fromValue(result.statusCode))
-        call.application.environment.log.info("$result")
+        call.application.environment.log.debug("{}", result)
         call.respond(result.body)
     }
 }

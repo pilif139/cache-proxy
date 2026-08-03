@@ -1,39 +1,14 @@
 # cache-proxy
 
-This project was created using the [Ktor Project Generator](https://start.ktor.io).
+Project built with Ktor.
+It uses redisson as a redis client.
 
-Here are some useful links to get you started:
+## How to run
 
-* [Ktor Documentation](https://ktor.io/docs/home.html)
-* [Ktor GitHub page](https://github.com/ktorio/ktor)
-* [Ktor Slack chat](https://app.slack.com/client/T09229ZC6/C0A974TJ9). [Request an invite](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up).
+1. Install docker on your computer
+2. Run `docker-compose up` to start redis server
+3. Run gradle run command with required arguments that is `url` and optional arguments like `ttl`, `strategy` and `port`. For example: `gradlew run --args="--ttl=60 --strategy=cache-aside --url=https://dummyjson.com"`
 
-## Features
-
-Here's a list of features included in this project:
-
-| Name | Description |
-|------|-------------|
-
-## Building & Running
-
-To build or run the project, use one of the following tasks:
-
-| Task              | Description       |
-|-------------------|-------------------|
-| `./gradlew test`  | Run the tests     |
-| `./gradlew build` | Build the project |
-| `./gradlew run`   | Run the server    |
-
-If the server starts successfully, you'll see the following output:
-
-```
-2024-12-04 14:32:45.584 [main] INFO  Application - Application started in 0.303 seconds.
-2024-12-04 14:32:45.682 [main] INFO  Application - Responding at http://0.0.0.0:8080
-```
-
-CLI arguments are parsed as:
-
-```bash
-./gradlew run --args="--port=8080 --url=https://example.com --strategy=<strategy>"
-```
+## TODO:
+- Add ETag support for caching
+- Add support for different caching strategies

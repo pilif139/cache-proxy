@@ -18,6 +18,6 @@ fun Application.configureKoin(cliArgs: CliArgs) {
 
         allowOverride(false)
 
-        modules(getCliModule(cliArgs),redisModule, proxyModule)
+        modules(getCliModule(cliArgs), redisModule, proxyModule)
     }
 }
